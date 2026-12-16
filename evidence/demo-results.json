@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-14T00:30:08.249Z",
+  "status": "pass",
+  "scope": "HTTP/SQLite, không phải ảnh trình duyệt; dữ liệu trong bộ nhớ",
+  "stages": [
+    {
+      "stage": "Ban đầu",
+      "status": "CHUA_DAT",
+      "refund_status": "",
+      "capacity": 20,
+      "sold": 0,
+      "held": 0,
+      "available": 20,
+      "income": 0,
+      "refund": 0,
+      "net": 0
+    },
+    {
+      "stage": "Đặt tour",
+      "status": "CHO_THANH_TOAN",
+      "refund_status": "",
+      "capacity": 20,
+      "sold": 0,
+      "held": 2,
+      "available": 18,
+      "income": 0,
+      "refund": 0,
+      "net": 0
+    },
+    {
+      "stage": "Thanh toán",
+      "status": "DA_THANH_TOAN",
+      "refund_status": "",
+      "capacity": 20,
+      "sold": 2,
+      "held": 0,
+      "available": 18,
+      "income": 7600000,
+      "refund": 0,
+      "net": 7600000
+    },
+    {
+      "stage": "Hủy",
+      "status": "DA_HUY",
+      "refund_status": "CHO_HOAN",
+      "capacity": 20,
+      "sold": 0,
+      "held": 0,
+      "available": 20,
+      "income": 7600000,
+      "refund": 0,
+      "net": 7600000
+    },
+    {
+      "stage": "Hoàn tiền",
+      "status": "DA_HUY",
+      "refund_status": "DA_HOAN",
+      "capacity": 20,
+      "sold": 0,
+      "held": 0,
+      "available": 20,
+      "income": 7600000,
+      "refund": 7600000,
+      "net": 0
+    }
+  ],
+  "checks": [
+    "Xác minh khách",
+    "Giới hạn quyền giấy tờ",
+    "Phân quyền kế toán/điều hành",
+    "Xuất XLSX",
+    "Dòng tiền và chỗ"
+  ]
+}

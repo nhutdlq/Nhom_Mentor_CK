@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Runtime SQLite database (auto-generated on first run)
+tour_demo/data/
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Browser test temporary screenshots
+screenshots_current/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

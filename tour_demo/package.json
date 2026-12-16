@@ -1,0 +1,22 @@
+{
+  "name": "mentor-tour-demo",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Ch\u01b0\u01a1ng tr\u00ecnh minh h\u1ecda h\u1ecdc ph\u1ea7n Nh\u1eadp m\u00f4n C\u00f4ng ngh\u1ec7 ph\u1ea7n m\u1ec1m",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests.mjs",
+    "test:render": "node render-tests.mjs",
+    "test:restore": "node maintenance-check.mjs",
+    "test:load": "node load-check.mjs",
+    "test:browser": "node browser-tests.mjs",
+    "test:demo": "node demo-check.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-14T00:30:07.725Z",
+  "status": "pass",
+  "scope": "Sao lưu khi dừng máy chủ và phục hồi tệp SQLite; giữ đơn, toàn vẹn và khóa ngoại",
+  "not_tested": "Mất điện hoặc hỏng thiết bị vật lý"
+}

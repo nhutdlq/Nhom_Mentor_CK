@@ -1,0 +1,1340 @@
+[
+  {
+    "id": "MH01",
+    "number": 1,
+    "name": "Giao diện chính và chi tiết tour",
+    "controls": [
+      [
+        "C01",
+        "Từ khóa",
+        "Ô nhập văn bản",
+        "Tối đa 200 ký tự; được để trống"
+      ],
+      [
+        "C02",
+        "Danh sách tour",
+        "Bảng kết quả",
+        "Tên, giá tham khảo và tóm tắt tour"
+      ],
+      [
+        "C03",
+        "Lịch khởi hành",
+        "Bảng kết quả",
+        "Ngày đi, giá bán, chỗ khả dụng; chỉ đọc"
+      ],
+      [
+        "C04",
+        "Nút tìm và chọn tour",
+        "Nút và liên kết",
+        "Chuyển đến chi tiết hoặc biểu mẫu đợt đủ điều kiện"
+      ],
+      [
+        "C05",
+        "Bộ lọc tour",
+        "Nhóm ô nhập và hộp chọn",
+        "Tên, điểm xuất phát, mức độ, khoảng ngày đi và khoảng giá đợt."
+      ],
+      [
+        "C06",
+        "Phân trang",
+        "Nút trang trước/sau",
+        "6 tour/trang; giữ bộ lọc đang dùng"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Đọc danh mục tour công khai và dữ liệu chỗ mới nhất."
+      ],
+      [
+        "(1)",
+        "Tìm kiếm",
+        "Kiểm từ khóa, ngày và khoảng giá; tìm theo tiêu chí đã nhập; hiển thị danh sách rỗng hoặc kết quả theo tên, điểm đi, mức độ, giá và ngày khởi hành."
+      ],
+      [
+        "(2)",
+        "Xem lịch & đặt tour",
+        "Đọc thông tin tour và các đợt; hiển thị giá từng đợt và chỗ khả dụng do máy chủ tính."
+      ],
+      [
+        "(3)",
+        "Đặt tour tại chi tiết",
+        "Chuyển đến biểu mẫu cho đợt mở bán còn hạn. Máy chủ kiểm lại điều kiện trước khi tạo đơn."
+      ],
+      [
+        "(4)",
+        "Xóa bộ lọc",
+        "Xóa tiêu chí; tải lại danh mục công khai."
+      ],
+      [
+        "(5)",
+        "Chuyển trang",
+        "Hiển thị 6 tour/trang, giữ bộ lọc; đặt lại trang 1 khi tìm hoặc xóa lọc."
+      ]
+    ],
+    "meaning": "Khách tra cứu tên tour, đọc chi tiết và chọn lịch khởi hành tại màn hình này (UC02, UC06).",
+    "permission": "Công khai",
+    "routes": "/api/options; /api/catalog → TourSystem.catalog",
+    "main_flow": "Nhập tiêu chí và chọn Lọc tour; mở chi tiết và chọn đợt còn nhận đặt.",
+    "exceptions": "Khoảng giá hoặc ngày ngược bị từ chối; không có kết quả thì hiển thị danh sách rỗng. Giá lọc theo đợt, điểm đi theo tour.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "KẾT QUẢ hoặc LỖI",
+        "Hiển thị dữ liệu hoặc thông báo. Không thay đổi bản ghi nghiệp vụ khi chỉ xem hoặc lọc."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH02",
+    "number": 2,
+    "name": "Nhập đơn và hành khách",
+    "controls": [
+      [
+        "C01",
+        "Người liên hệ",
+        "Ô nhập văn bản",
+        "Bắt buộc; bỏ khoảng trắng đầu cuối"
+      ],
+      [
+        "C02",
+        "Điện thoại",
+        "Ô nhập văn bản",
+        "9–16 ký tự theo mẫu kiểm tra"
+      ],
+      [
+        "C03",
+        "Email",
+        "Ô nhập email",
+        "Bắt buộc; đúng dạng địa chỉ"
+      ],
+      [
+        "C04",
+        "Số vé",
+        "Ô nhập số",
+        "Số nguyên 1–10; không vượt chỗ khả dụng"
+      ],
+      [
+        "C05",
+        "Danh sách hành khách",
+        "Nhóm ô nhập lặp",
+        "Họ tên, ngày sinh, giới tính, giấy tờ tùy chọn và ghi chú; số người bằng số vé."
+      ],
+      [
+        "C06",
+        "Đơn giá và tổng tiền",
+        "Nhãn chỉ đọc",
+        "Giá của đợt; tổng bằng giá nhân số vé"
+      ],
+      [
+        "C07",
+        "Tạo đơn",
+        "Nút lệnh",
+        "Kiểm lại tại máy chủ; lưu trong một giao dịch"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Nạp đợt được chọn, giá và chỗ khả dụng; tạo một nhóm nhập cho mỗi hành khách."
+      ],
+      [
+        "(1)",
+        "Chọn số vé",
+        "Hiển thị đúng số bộ nhập hành khách theo số vé; tối đa 10 vé và không vượt số chỗ đang hiển thị."
+      ],
+      [
+        "(2)",
+        "Tạo đơn & giữ chỗ",
+        "Kiểm tra liên hệ, ngày sinh và số vé rồi tạo đơn trong một giao dịch; chốt giá và hạn giữ 15 phút. Nếu có lỗi, không tạo đơn."
+      ],
+      [
+        "(3)",
+        "Liên kết điều hướng",
+        "Quay về trang chủ hoặc tra cứu. Rời trang không tự hủy đơn đã tạo."
+      ]
+    ],
+    "meaning": "Biểu mẫu nhận thông tin liên hệ, số vé và danh sách hành khách để tạo đơn (UC08).",
+    "permission": "Công khai",
+    "routes": "POST /api/book → TourSystem.book",
+    "main_flow": "Nhập liên hệ, số vé và đủ hành khách; tạo đơn và chuyển sang MH03.",
+    "exceptions": "Thiếu người, ngày sinh sai hoặc hết chỗ thì không tạo đơn; dữ liệu nhập được giữ lại. Không tạo đơn lần nữa khi đã nhận kết quả thành công.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH03",
+    "number": 3,
+    "name": "Thông báo giữ chỗ và thanh toán",
+    "controls": [
+      [
+        "C01",
+        "Mã đơn và số tiền",
+        "Nhãn chỉ đọc",
+        "Lấy từ đơn đã tạo"
+      ],
+      [
+        "C02",
+        "Hạn giữ chỗ",
+        "Nhãn thời gian",
+        "Hiển thị giờ Việt Nam; không tự gia hạn"
+      ],
+      [
+        "C03",
+        "Trạng thái đơn",
+        "Nhãn chỉ đọc",
+        "Trạng thái tại lúc tạo đơn; xem giá trị mới từ máy chủ sau xác minh ở MH05."
+      ],
+      [
+        "C04",
+        "Liên kết xác minh",
+        "Nút lệnh",
+        "Tạo yêu cầu xác minh email của đơn"
+      ],
+      [
+        "C05",
+        "Thanh toán mô phỏng",
+        "Nút theo quyền",
+        "Chỉ nhân viên có quyền tài chính"
+      ],
+      [
+        "C06",
+        "Mã QR",
+        "Hình minh họa",
+        "Không dùng để chuyển tiền trong bản cục bộ"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Hiển thị đơn vừa tạo; khởi động theo dõi trạng thái khi đơn còn chờ."
+      ],
+      [
+        "(1)",
+        "Gửi liên kết xác minh",
+        "Nhận mã đơn và email, tạo mã xác minh một lần và thư mô phỏng; trả thông báo chung."
+      ],
+      [
+        "(2)",
+        "Giả lập thanh toán đủ tiền",
+        "Nhân viên có quyền tài chính gửi giao dịch mô phỏng đúng tổng tiền; máy chủ kiểm chữ ký và thời hạn."
+      ],
+      [
+        "(3)",
+        "Theo dõi đơn",
+        "Sau xác minh, MH05 tự tải lại trạng thái mỗi 3 giây khi đang mở chi tiết; MH03 chỉ hiển thị kết quả tạo đơn."
+      ]
+    ],
+    "meaning": "Sau khi tạo đơn, màn hình hiển thị mã đơn, số tiền và hạn giữ chỗ; trạng thái thanh toán được cập nhật từ máy chủ (UC08, UC11).",
+    "permission": "Khách vừa tạo đơn hoặc đã xác minh",
+    "routes": "Dữ liệu last_booking; POST /api/access; /api/demo/pay theo quyền",
+    "main_flow": "Xem kết quả vừa tạo, gửi liên kết xác minh; kiểm tra trạng thái mới tại MH05.",
+    "exceptions": "Không có đơn vừa tạo thì yêu cầu tra cứu. Hình QR không dùng thanh toán; thông tin lưu trên trang không thay thế lần tra cứu trạng thái máy chủ.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "KẾT QUẢ hoặc LỖI",
+        "Hiển thị dữ liệu hoặc thông báo. Không thay đổi bản ghi nghiệp vụ khi chỉ xem hoặc lọc."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH04",
+    "number": 4,
+    "name": "Tra cứu và xác minh đơn",
+    "controls": [
+      [
+        "C01",
+        "Mã đơn",
+        "Ô nhập văn bản",
+        "Bắt buộc; mã đã được hệ thống cấp"
+      ],
+      [
+        "C02",
+        "Email đặt đơn",
+        "Ô nhập email",
+        "Bắt buộc; khớp với địa chỉ trên đơn"
+      ],
+      [
+        "C03",
+        "Gửi liên kết",
+        "Nút lệnh",
+        "Tối đa 5 yêu cầu trong 15 phút theo mã đơn và IP"
+      ],
+      [
+        "C04",
+        "Hộp thư mô phỏng",
+        "Liên kết",
+        "Chỉ dùng trong bản cục bộ"
+      ],
+      [
+        "C05",
+        "Liên kết xác minh",
+        "Liên kết một lần",
+        "Hết hạn sau 10 phút; cấp truy cập đúng đơn"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Hiển thị biểu mẫu; chưa đọc hoặc trả thông tin hành khách."
+      ],
+      [
+        "(1)",
+        "Gửi liên kết xác minh",
+        "Kiểm mã đơn và email; giữ kín dữ liệu khách trước xác minh. Giới hạn 5 yêu cầu trong 15 phút cho cùng mã đơn và địa chỉ IP."
+      ],
+      [
+        "(2)",
+        "Mở hộp thư",
+        "Đọc thư mô phỏng theo email đã nhập; không gửi thư ra ngoài."
+      ],
+      [
+        "(3)",
+        "Mở liên kết xác minh",
+        "Kiểm liên kết còn trong hạn 10 phút và chưa dùng; cấp mã truy cập cho đúng đơn rồi mở chi tiết."
+      ]
+    ],
+    "meaning": "Khách nhập mã đơn và email để nhận liên kết xác minh trước khi xem dữ liệu đơn (UC09).",
+    "permission": "Khách có mã đơn và email",
+    "routes": "POST /api/access; POST /api/verify → requestAccess và verify",
+    "main_flow": "Gửi mã đơn và email; mở liên kết một lần rồi tải đúng chi tiết đơn.",
+    "exceptions": "Sai mã hoặc email trả thông báo chung; liên kết hết hạn hoặc đã dùng bị từ chối; vượt giới hạn yêu cầu nhận HTTP 429.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "KẾT QUẢ hoặc LỖI",
+        "Hiển thị dữ liệu hoặc thông báo. Không thay đổi bản ghi nghiệp vụ khi chỉ xem hoặc lọc."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH05",
+    "number": 5,
+    "name": "Chi tiết đơn và hủy",
+    "controls": [
+      [
+        "C01",
+        "Thông tin đơn",
+        "Nhãn chỉ đọc",
+        "Mã, tour, đợt, số vé, giá và trạng thái"
+      ],
+      [
+        "C02",
+        "Hành khách",
+        "Bảng chỉ đọc",
+        "Chỉ trả sau xác minh hoặc kiểm quyền nhân viên"
+      ],
+      [
+        "C03",
+        "Hồ sơ hoàn tiền",
+        "Bảng chỉ đọc",
+        "Tách khỏi trạng thái đơn"
+      ],
+      [
+        "C04",
+        "Yêu cầu hủy",
+        "Nút có xác nhận",
+        "Kiểm quyền và mốc hủy đã chốt; không sửa trạng thái thủ công"
+      ],
+      [
+        "C05",
+        "Thanh toán mô phỏng",
+        "Nút theo quyền",
+        "Kiểm đúng tiền và đơn còn hạn"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm mã truy cập khách hoặc quyền nhân viên rồi đọc chi tiết."
+      ],
+      [
+        "(1)",
+        "Yêu cầu hủy đơn",
+        "Yêu cầu xác nhận, kiểm quyền và trạng thái. Đơn đã thanh toán chỉ được hủy khi còn ít nhất 72 giờ trước khởi hành; cập nhật đơn đã hủy và lập hồ sơ hoàn nếu cần."
+      ],
+      [
+        "(2)",
+        "Giả lập thanh toán theo quyền",
+        "Gửi yêu cầu thanh toán mô phỏng; máy chủ kiểm đơn còn giữ chỗ và số tiền đúng tổng."
+      ],
+      [
+        "(3)",
+        "Các thẻ quản trị",
+        "Chỉ nhân viên có quyền tương ứng được vào chức năng quản trị; khách chỉ truy cập đơn đã xác minh."
+      ],
+      [
+        "(Tự động)",
+        "Theo dõi trạng thái",
+        "Khi đang ở chi tiết đã xác minh, kiểm trạng thái mỗi 3 giây; dừng khi rời trang hoặc phiên không hợp lệ."
+      ]
+    ],
+    "meaning": "Chi tiết đơn hiển thị hành khách và trạng thái xử lý; thao tác hủy được xét theo quyền, trạng thái và thời hạn (UC09, UC10).",
+    "permission": "Khách đã xác minh hoặc order_read",
+    "routes": "GET /api/booking; POST /api/cancel → booking và cancel",
+    "main_flow": "Tải lại trạng thái; xác nhận hủy theo chính sách; theo dõi hồ sơ hoàn.",
+    "exceptions": "Không xác minh đúng đơn thì bị từ chối. Hủy đơn đã trả dưới mốc đã chốt bị chặn; gọi hủy lại không nhả thêm chỗ hoặc tạo hồ sơ hoàn trùng.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH06",
+    "number": 6,
+    "name": "Đăng nhập và đổi mật khẩu",
+    "controls": [
+      [
+        "C01",
+        "Tên đăng nhập",
+        "Ô nhập văn bản",
+        "3–50 ký tự gồm chữ, số và gạch dưới"
+      ],
+      [
+        "C02",
+        "Mật khẩu",
+        "Ô nhập mật khẩu",
+        "Che ký tự; không ghi vào nhật ký"
+      ],
+      [
+        "C03",
+        "Đăng nhập",
+        "Nút lệnh",
+        "Tài khoản hoạt động; cấp phiên 1 giờ"
+      ],
+      [
+        "C04",
+        "Mật khẩu cũ và mới",
+        "Ô nhập mật khẩu",
+        "Hiện khi phải đổi; mật khẩu mới ít nhất 8 ký tự"
+      ],
+      [
+        "C05",
+        "Đổi mật khẩu",
+        "Nút lệnh",
+        "Thu hồi phiên và yêu cầu đăng nhập lại"
+      ],
+      [
+        "C06",
+        "Đăng xuất",
+        "Nút điều hướng",
+        "Xóa mã phiên ở trình duyệt"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Hiển thị biểu mẫu đăng nhập; nếu bắt buộc đổi mật khẩu thì chuyển sang biểu mẫu đổi."
+      ],
+      [
+        "(1)",
+        "Đăng nhập",
+        "Kiểm tên đăng nhập và mật khẩu bằng scrypt; tài khoản phải hoạt động. Cấp phiên 1 giờ và lưu mã băm trong cơ sở dữ liệu."
+      ],
+      [
+        "(2)",
+        "Đổi mật khẩu ban đầu",
+        "Kiểm mật khẩu cũ và mật khẩu mới ít nhất 8 ký tự; cập nhật mã băm, thu hồi phiên và yêu cầu đăng nhập lại."
+      ],
+      [
+        "(3)",
+        "Đăng xuất",
+        "Xóa mã phiên trong bộ nhớ phiên của trình duyệt rồi về trang chủ; phiên tại cơ sở dữ liệu tự hết hạn sau 1 giờ."
+      ]
+    ],
+    "meaning": "Nhân viên đăng nhập để nhận phiên truy cập. Tài khoản mới phải đổi mật khẩu trước khi dùng chức năng nội bộ (UC01).",
+    "permission": "Nhân viên nội bộ",
+    "routes": "POST /api/login; /api/password; /api/logout → login và logout",
+    "main_flow": "Đăng nhập; đổi mật khẩu ban đầu nếu được yêu cầu; đăng xuất và thu hồi phiên.",
+    "exceptions": "Sai mật khẩu, tài khoản bị khóa hoặc phiên hết hạn bị từ chối. Tài khoản mới không truy cập nghiệp vụ trước khi đổi mật khẩu.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH07",
+    "number": 7,
+    "name": "Danh mục tour và biểu mẫu",
+    "controls": [
+      [
+        "C01",
+        "Danh sách tour",
+        "Bảng chỉ đọc",
+        "Tên, số ngày, giá, trạng thái và thao tác"
+      ],
+      [
+        "C02",
+        "Tên và điểm xuất phát",
+        "Ô nhập văn bản",
+        "Tên 5–200 ký tự; điểm xuất phát bắt buộc"
+      ],
+      [
+        "C03",
+        "Số ngày",
+        "Ô nhập số",
+        "Số nguyên ≥ 1"
+      ],
+      [
+        "C04",
+        "Giá tham khảo",
+        "Ô nhập số",
+        "Số nguyên dương tính bằng đồng"
+      ],
+      [
+        "C05",
+        "Mô tả và lịch trình",
+        "Ô nhập nhiều dòng",
+        "Bắt buộc; giữ dữ liệu nếu lưu thất bại"
+      ],
+      [
+        "C06",
+        "Mức độ trải nghiệm",
+        "Hộp chọn",
+        "Chọn mã từ difficulty_levels; không gán cố định mức độ."
+      ],
+      [
+        "C07",
+        "Phiên bản bản ghi",
+        "Dữ liệu nội bộ",
+        "Gửi kèm khi sửa; không cho người dùng sửa"
+      ],
+      [
+        "C08",
+        "Thêm sửa ngừng hoặc xóa",
+        "Các nút lệnh",
+        "Kiểm quyền và dữ liệu liên quan trước thao tác"
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền điều hành rồi đọc danh sách; biểu mẫu thêm hoặc sửa lấy dữ liệu tương ứng."
+      ],
+      [
+        "(1)",
+        "Thêm tour",
+        "Mở biểu mẫu nhập tên, điểm xuất phát, số ngày, giá, mô tả và lịch trình."
+      ],
+      [
+        "(2)",
+        "Sửa",
+        "Đọc bản ghi cùng phiên bản hiện tại và nạp vào biểu mẫu."
+      ],
+      [
+        "(3)",
+        "Lưu thông tin",
+        "Kiểm tên 5–200 ký tự, số ngày ≥ 1, giá nguyên dương và điểm xuất phát bắt buộc. Kiểm phiên bản, khóa ngoại rồi lưu dữ liệu và nhật ký."
+      ],
+      [
+        "(4)",
+        "Ngừng / xóa",
+        "Yêu cầu xác nhận; chặn khi còn đợt mở bán hoặc đơn hiệu lực. Tour có lịch sử được ngừng khai thác; tour chưa có đợt có thể được xóa."
+      ]
+    ],
+    "meaning": "Nhân viên điều hành thêm, sửa, ngừng khai thác hoặc xóa tour ngay từ danh sách và biểu mẫu (UC03, UC04, UC05).",
+    "permission": "tour_write",
+    "routes": "/api/tour/catalog; /api/tour; POST /api/tour/save; /api/tour/remove",
+    "main_flow": "Thêm hoặc sửa tour, chọn mức độ; lưu; xác nhận ngừng hoặc xóa theo lịch sử.",
+    "exceptions": "Tên trùng, mức độ không tồn tại và lệch version bị chặn. Tour còn đợt mở bán hoặc đơn hiệu lực không được ngừng hoặc xóa; lỗi ghi nhật ký hoàn tác tour.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH08",
+    "number": 8,
+    "name": "Đợt khởi hành và biểu mẫu",
+    "controls": [
+      [
+        "C01",
+        "Tour",
+        "ComboBox",
+        "Chọn tour đang khai thác; lưu mã tour, không nhập mã tự do."
+      ],
+      [
+        "C02",
+        "Ngày giờ đi và về",
+        "Ô chọn ngày giờ",
+        "Giờ Việt Nam; ngày đi tương lai, ngày về không trước ngày đi"
+      ],
+      [
+        "C03",
+        "Hạn nhận đặt",
+        "Ô chọn ngày giờ",
+        "Không sau giờ khởi hành"
+      ],
+      [
+        "C04",
+        "Sức chứa",
+        "Ô nhập số",
+        "Số nguyên 5–45; không dưới chỗ đã bán cộng đang giữ"
+      ],
+      [
+        "C05",
+        "Giá mỗi vé",
+        "Ô nhập số",
+        "Số nguyên dương tính bằng đồng"
+      ],
+      [
+        "C06",
+        "Phiên bản",
+        "Dữ liệu nội bộ",
+        "Kiểm đồng thời khi cập nhật"
+      ],
+      [
+        "C07",
+        "Lưu và đóng mở bán",
+        "Các nút lệnh",
+        "Bản hiện tại mở bán khi lưu; đóng bán không hủy đơn cũ"
+      ],
+      [
+        "C08",
+        "Trạng thái khi tạo",
+        "Hộp chọn",
+        "Thiết kế cho chọn mở hoặc đóng bán; bản minh họa hiện mở bán khi lưu."
+      ],
+      [
+        "C09",
+        "Danh sách đợt",
+        "Bảng kết quả",
+        "Mã đợt, lịch, giá, số chỗ và thao tác sửa hoặc đóng mở."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền quản lý đợt rồi đọc lịch, giá và số chỗ."
+      ],
+      [
+        "(1)",
+        "Tạo đợt",
+        "Nhập tour, lịch đi về, hạn nhận đặt, sức chứa và giá; bản minh họa mở bán khi lưu thành công"
+      ],
+      [
+        "(2)",
+        "Sửa",
+        "Nạp dữ liệu và phiên bản hiện tại; giữ nguyên lịch khi còn đơn hiệu lực."
+      ],
+      [
+        "(3)",
+        "Lưu đợt",
+        "Kiểm tour đang khai thác, ngày đi ở tương lai, ngày về không trước ngày đi, hạn nhận đặt không sau ngày đi, sức chứa 5–45, giá dương và phiên bản hợp lệ."
+      ],
+      [
+        "(4)",
+        "Mở / Đóng",
+        "Đóng bán chỉ chặn đơn mới. Mở bán cần tour đang khai thác, đợt chưa quá hạn nhận đặt và còn chỗ; thao tác được ghi nhật ký."
+      ]
+    ],
+    "meaning": "Màn hình quản lý lịch đi, giá và sức chứa từng đợt, đồng thời cung cấp thao tác đóng hoặc mở bán (UC07, UC16, UC17).",
+    "permission": "departure_write",
+    "routes": "/api/departures; POST /api/departure/save; /api/departure/toggle",
+    "main_flow": "Chọn tour, nhập lịch và giá, chọn mở hoặc đóng khi tạo; sửa hoặc đóng mở bán.",
+    "exceptions": "Sai thứ tự lịch, giá hoặc sức chứa bị từ chối. Không đổi tour hoặc lịch khi có đơn hiệu lực; không hạ sức chứa dưới số chỗ đã bán và đang giữ.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH09",
+    "number": 9,
+    "name": "Danh sách đơn cho nhân viên",
+    "controls": [
+      [
+        "C01",
+        "Danh sách đơn",
+        "Bảng kết quả",
+        "Mã, liên hệ, số vé, tổng tiền và trạng thái"
+      ],
+      [
+        "C02",
+        "Xem chi tiết",
+        "Nút theo dòng",
+        "Kiểm quyền xem đơn tại máy chủ"
+      ],
+      [
+        "C03",
+        "Thanh điều hướng nội bộ",
+        "Nhóm liên kết",
+        "Chỉ mở chức năng trong nhóm quyền được cấp"
+      ],
+      [
+        "C04",
+        "Bộ lọc đơn",
+        "Nhóm ô nhập và hộp chọn",
+        "Mã đơn, email, đợt, khoảng ngày tạo và trạng thái; chỉ tra cứu trong phạm vi quyền."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền xem đơn rồi tải danh sách và cập nhật đơn hết hạn."
+      ],
+      [
+        "(1)",
+        "Xem",
+        "Kiểm quyền xem đơn rồi đọc chi tiết, hành khách và trạng thái hoàn tiền."
+      ],
+      [
+        "(2)",
+        "Các tab quản trị",
+        "Chuyển màn hình theo quyền. Máy chủ trả mã HTTP 403 nếu yêu cầu chức năng ngoài quyền được cấp."
+      ],
+      [
+        "(3)",
+        "Tìm đơn",
+        "Kiểm khoảng ngày và mã đợt; đọc các đơn phù hợp theo quyền; dữ liệu trống được báo rõ."
+      ]
+    ],
+    "meaning": "Nhân viên có quyền xem đơn tra cứu chi tiết, hành khách và tình trạng hoàn tiền (UC09).",
+    "permission": "order_read",
+    "routes": "/api/orders → listOrders; /api/booking → booking",
+    "main_flow": "Lọc theo mã đơn, email, đợt hoặc trạng thái; xem đơn theo quyền.",
+    "exceptions": "Trạng thái lọc không hợp lệ bị từ chối; không có đơn thì hiển thị rỗng. Tài khoản thiếu order_read không được mở danh sách hoặc chi tiết.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "KẾT QUẢ hoặc LỖI",
+        "Hiển thị dữ liệu hoặc thông báo. Không thay đổi bản ghi nghiệp vụ khi chỉ xem hoặc lọc."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH10",
+    "number": 10,
+    "name": "Đối soát và hoàn tiền",
+    "controls": [
+      [
+        "C01",
+        "Giao dịch thanh toán",
+        "Bảng chỉ đọc",
+        "Mã cổng, số tiền và trạng thái đối soát"
+      ],
+      [
+        "C02",
+        "Hồ sơ hoàn",
+        "Bảng chỉ đọc",
+        "Số tiền phải hoàn, trạng thái và chứng từ"
+      ],
+      [
+        "C03",
+        "Lập hồ sơ hoàn",
+        "Nút theo dòng",
+        "Chỉ với giao dịch đang chờ đối soát"
+      ],
+      [
+        "C04",
+        "Số tiền thực hoàn",
+        "Ô nhập số",
+        "Phải bằng số tiền của hồ sơ trong bản minh họa"
+      ],
+      [
+        "C05",
+        "Mã chứng từ",
+        "Ô nhập văn bản",
+        "Không rỗng; duy nhất"
+      ],
+      [
+        "C06",
+        "Xác nhận đã hoàn",
+        "Nút lệnh",
+        "Chỉ ghi sau khi đã hoàn ngoài hệ thống"
+      ],
+      [
+        "C07",
+        "Thông tin và hướng đối soát",
+        "Ô nhập nhiều dòng, hộp chọn và nút",
+        "Ghi nguồn kiểm tra, lý do; chọn cần bổ sung, xác nhận hợp lệ hoặc hoàn. Khi nhận muộn, nhập đơn mới còn hạn, đủ chỗ và đúng tổng tiền; chỉ ghép khi khách đồng ý và chưa có hồ sơ hoàn."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền tài chính rồi đọc giao dịch và hồ sơ hoàn."
+      ],
+      [
+        "(1)",
+        "Lập hoàn",
+        "Chỉ lập hồ sơ cho giao dịch đang chờ đối soát; mỗi giao dịch có một hồ sơ hoàn, không kích hoạt vé."
+      ],
+      [
+        "(2)",
+        "Ghi chứng từ hoàn",
+        "Mở biểu mẫu số tiền và mã chứng từ; chỉ ghi sau khi đã hoàn tiền bên ngoài hệ thống."
+      ],
+      [
+        "(3)",
+        "Xác nhận đã hoàn",
+        "Kiểm đúng số tiền và mã chứng từ chưa dùng; ghi trạng thái đã hoàn cùng nhật ký. Gửi lại yêu cầu không cộng khoản hoàn lần hai."
+      ],
+      [
+        "(4)",
+        "Ghi kết luận đối soát",
+        "Kiểm quyền, bằng chứng và khoản tiền. Giữ chờ nếu chưa đủ. Chỉ ghép khoản muộn khi chưa có hồ sơ hoàn và đơn mới đủ điều kiện; cập nhật giao dịch, đơn mới và nhật ký trong cùng giao dịch CSDL. Không phục hồi đơn cũ hết hạn. Đã bổ sung xử lý và kiểm thử dịch vụ."
+      ]
+    ],
+    "meaning": "Kế toán xem giao dịch cần đối soát, lập hồ sơ hoàn và ghi chứng từ sau khi hoàn tiền (UC12).",
+    "permission": "finance",
+    "routes": "/api/payments; /api/reconcile; /api/reconcile/refund; /api/refund/complete",
+    "main_flow": "Ghi nguồn và kết luận đối soát; ghép khoản đủ tiền có xác nhận của khách; lập và ghi hoàn.",
+    "exceptions": "Không ghép khoản sai tiền, đơn hết hạn, giao dịch đã xử lý hoặc đã có hồ sơ hoàn. Bắt buộc nguồn, kết luận và ghi nhận khách đồng ý khi ghép; chứng từ hoàn không được trùng.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH11",
+    "number": 11,
+    "name": "Báo cáo dòng tiền",
+    "controls": [
+      [
+        "C01",
+        "Tiền thu hợp lệ",
+        "Nhãn số tiền",
+        "Tổng giao dịch đã xác minh"
+      ],
+      [
+        "C02",
+        "Tiền đã hoàn",
+        "Nhãn số tiền",
+        "Chỉ khoản đã hoàn gắn giao dịch thu hợp lệ"
+      ],
+      [
+        "C03",
+        "Thu ròng",
+        "Nhãn số tiền",
+        "Tiền thu trừ tiền đã hoàn"
+      ],
+      [
+        "C04",
+        "Chờ đối soát",
+        "Nhãn số tiền",
+        "Hiển thị riêng; không cộng vào tiền thu hợp lệ"
+      ],
+      [
+        "C05",
+        "Số chỗ theo đợt",
+        "Bảng kết quả",
+        "Sức chứa, đã bán, đang giữ và còn lại"
+      ],
+      [
+        "C06",
+        "Xuất CSV hoặc XLSX",
+        "Nút lệnh",
+        "Xuất đúng kỳ và bộ lọc; máy chủ ghi nhật ký."
+      ],
+      [
+        "C07",
+        "Kỳ báo cáo",
+        "Hai ô chọn ngày",
+        "Từ ngày không sau đến ngày; chuyển mốc theo giờ Việt Nam."
+      ],
+      [
+        "C08",
+        "Tour hoặc đợt",
+        "Hộp chọn",
+        "Mã tour hoặc mã đợt tùy chọn; không nhập thì tổng hợp mọi đợt."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền báo cáo rồi tính bốn chỉ tiêu và số chỗ theo đợt."
+      ],
+      [
+        "(1)",
+        "Mở Báo cáo",
+        "Cộng tiền của giao dịch đã xác minh và trừ khoản thực hoàn gắn với giao dịch hợp lệ; khoản chờ đối soát hiển thị riêng."
+      ],
+      [
+        "(2)",
+        "Xuất CSV hoặc XLSX",
+        "Xuất bốn chỉ tiêu; dữ liệu dùng dấu ngoặc kép và dấu nhận diện mã hóa UTF-8 để mở trong Excel."
+      ],
+      [
+        "(3)",
+        "Theo dõi chỗ",
+        "Hiển thị sức chứa, chỗ đã bán, đang giữ và còn lại từng đợt. Giao diện minh họa tổng hợp mọi kỳ; dịch vụ máy chủ hỗ trợ chọn ngày bắt đầu và kết thúc."
+      ],
+      [
+        "(4)",
+        "Xem theo kỳ",
+        "Kiểm ngày, quyền và bộ lọc; tính thu theo received_at, hoàn theo completed_at; kỳ không có dữ liệu hiển thị 0. Chỗ theo đợt lấy tại thời điểm xem."
+      ],
+      [
+        "(Khôi phục)",
+        "Tải lại trang",
+        "Khôi phục bộ lọc kỳ, tour và đợt trong phiên trình duyệt để hiển thị đúng kết quả."
+      ]
+    ],
+    "meaning": "Báo cáo tổng hợp tiền thu hợp lệ, tiền đã hoàn, thu ròng và khoản chờ đối soát; kết quả có thể xuất thành tệp CSV (UC13).",
+    "permission": "report",
+    "routes": "/api/report; POST /api/export kind=report → report",
+    "main_flow": "Chọn khoảng ngày tại Việt Nam và mã tour hoặc đợt; xem kết quả; xuất CSV hoặc XLSX.",
+    "exceptions": "Khoảng ngày ngược, mã tour hoặc đợt sai bị từ chối. Thu ròng không đồng nghĩa doanh thu kế toán; chỗ theo đợt là trạng thái hiện tại.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "KẾT QUẢ hoặc LỖI",
+        "Hiển thị dữ liệu hoặc thông báo. Không thay đổi bản ghi nghiệp vụ khi chỉ xem hoặc lọc."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH12",
+    "number": 12,
+    "name": "Danh sách đoàn",
+    "controls": [
+      [
+        "C01",
+        "Mã đợt",
+        "Ô nhập số",
+        "Đợt cần xem; mã nguyên dương"
+      ],
+      [
+        "C02",
+        "Chọn đợt",
+        "Nút lệnh",
+        "Đọc hành khách thuộc đơn đã thanh toán"
+      ],
+      [
+        "C03",
+        "Danh sách hành khách",
+        "Bảng kết quả",
+        "Mã đơn, họ tên, ngày sinh, giới tính và ghi chú"
+      ],
+      [
+        "C04",
+        "Xuất tệp",
+        "Nút lệnh",
+        "Xuất CSV/XLSX; trường giấy tờ mẫu chỉ cho quản trị viên."
+      ],
+      [
+        "C05",
+        "Trường và định dạng xuất",
+        "Nhóm hộp chọn",
+        "Chọn trường theo quyền và định dạng CSV hoặc XLSX; không xuất PDF trong bản minh họa."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền danh sách đoàn rồi đọc đợt đang chọn."
+      ],
+      [
+        "(1)",
+        "Chọn đợt",
+        "Nhập mã đợt và lấy hành khách của đơn đã thanh toán; loại đơn chờ, đã hủy và hết hạn."
+      ],
+      [
+        "(2)",
+        "Xuất tệp",
+        "Kiểm quyền xem các trường đã chọn; máy chủ kiểm quyền, tạo CSV hoặc XLSX và ghi nhật ký kết xuất."
+      ]
+    ],
+    "meaning": "Danh sách đoàn lấy hành khách của các đơn đã thanh toán theo đợt khởi hành và cho phép xuất CSV (UC14).",
+    "permission": "manifest",
+    "routes": "/api/manifest; POST /api/export kind=manifest → exportManifest",
+    "main_flow": "Chọn đợt; chọn trường được phép; kết xuất CSV hoặc XLSX và ghi nhật ký.",
+    "exceptions": "Đợt không tồn tại hoặc chọn trường vượt quyền bị từ chối. Điều hành không nhận trường giấy tờ; cả API xem và API kết xuất áp dụng giới hạn này.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "KẾT QUẢ hoặc LỖI",
+        "Hiển thị dữ liệu hoặc thông báo. Không thay đổi bản ghi nghiệp vụ khi chỉ xem hoặc lọc."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH13",
+    "number": 13,
+    "name": "Tài khoản và nhóm quyền",
+    "controls": [
+      [
+        "C01",
+        "Danh sách tài khoản",
+        "Bảng kết quả",
+        "Tên đăng nhập, nhóm và trạng thái"
+      ],
+      [
+        "C02",
+        "Tên đăng nhập và họ tên",
+        "Ô nhập văn bản",
+        "Tên đăng nhập hợp lệ và chưa trùng"
+      ],
+      [
+        "C03",
+        "Mật khẩu ban đầu",
+        "Ô nhập mật khẩu",
+        "Ít nhất 8 ký tự; người dùng phải đổi lần đầu"
+      ],
+      [
+        "C04",
+        "Nhóm quyền",
+        "Các CheckBox độc lập",
+        "Chọn ít nhất một nhóm hợp lệ; một tài khoản có thể thuộc nhiều nhóm."
+      ],
+      [
+        "C05",
+        "Tạo tài khoản",
+        "Nút lệnh",
+        "Kiểm dữ liệu rồi băm mật khẩu và ghi nhóm quyền"
+      ],
+      [
+        "C06",
+        "Khóa hoặc mở",
+        "Nút theo dòng",
+        "Thu hồi phiên; không khóa quản trị hoạt động cuối cùng"
+      ],
+      [
+        "C07",
+        "Sửa và lưu nhóm quyền",
+        "Nút theo dòng và nút lệnh",
+        "Nạp nhóm hiện tại, kiểm ít nhất một nhóm và bảo vệ quản trị cuối cùng; giao diện và dịch vụ đã hỗ trợ."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền quản trị rồi tải tài khoản và nhóm quyền."
+      ],
+      [
+        "(1)",
+        "Thêm tài khoản",
+        "Nhập tên đăng nhập, họ tên, mật khẩu ít nhất 8 ký tự và ít nhất một nhóm quyền. Tài khoản mới phải đổi mật khẩu ở lần đăng nhập đầu."
+      ],
+      [
+        "(2)",
+        "Tạo tài khoản",
+        "Kiểm tên đăng nhập chưa trùng và nhóm quyền hợp lệ; băm mật khẩu, lưu nhóm của tài khoản và ghi nhật ký."
+      ],
+      [
+        "(3)",
+        "Khóa / Mở",
+        "Cập nhật trạng thái tài khoản và thu hồi phiên; chặn khóa quản trị viên hoạt động cuối cùng."
+      ],
+      [
+        "(4)",
+        "Đăng xuất",
+        "Xóa mã phiên ở trình duyệt; không thay đổi nhóm quyền."
+      ],
+      [
+        "(5)",
+        "Sửa nhóm quyền",
+        "Nạp tài khoản cùng các nhóm đang được cấp; cho chọn nhóm phù hợp."
+      ],
+      [
+        "(6)",
+        "Lưu nhóm quyền",
+        "Kiểm quyền quản trị, nhóm hợp lệ và quản trị cuối cùng; cập nhật trong giao dịch, thu hồi phiên cũ và ghi nhật ký."
+      ]
+    ],
+    "meaning": "Quản trị viên tạo tài khoản, chọn nhóm quyền và khóa hoặc mở tài khoản theo quy định (UC15).",
+    "permission": "user_admin",
+    "routes": "/api/user/catalog; POST /api/user/create; /api/user/roles; /api/user/active",
+    "main_flow": "Tạo tài khoản với nhiều nhóm; sửa riêng nhóm; khóa hoặc mở sau xác nhận.",
+    "exceptions": "Không cho nhóm rỗng hoặc mã nhóm lạ; bảo vệ quản trị viên hoạt động cuối cùng. Sửa nhóm giữ nguyên active; sửa quyền của chính mình phải đăng nhập lại.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  },
+  {
+    "id": "MH14",
+    "number": 14,
+    "name": "Xem cấu trúc CSDL",
+    "controls": [
+      [
+        "C01",
+        "Bảng cấu trúc",
+        "Bảng chỉ đọc",
+        "Tên bảng, số dòng, khóa chính và khóa ngoại"
+      ],
+      [
+        "C02",
+        "Thanh điều hướng",
+        "Nhóm liên kết",
+        "Quản trị được chuyển giữa các chức năng nội bộ"
+      ],
+      [
+        "C03",
+        "Thông báo lỗi",
+        "Vùng phản hồi",
+        "Không cho nhập câu lệnh SQL tự do"
+      ],
+      [
+        "C04",
+        "Tham số nghiệp vụ",
+        "Biểu mẫu số",
+        "Nguyên dương; MAX_TICKETS ≤ 10; sức chứa trong 5–45."
+      ],
+      [
+        "C05",
+        "Nhật ký thao tác",
+        "Bảng chỉ đọc",
+        "Xem thao tác gần nhất; không sửa nhật ký."
+      ]
+    ],
+    "events": [
+      [
+        "(0)",
+        "Mở màn hình",
+        "Kiểm quyền quản trị rồi đọc cấu trúc, khóa và số dòng của SQLite."
+      ],
+      [
+        "(1)",
+        "Mở Cơ sở dữ liệu",
+        "Kiểm quyền quản trị tài khoản rồi đọc danh sách bảng, cấu trúc cột, khóa ngoại và số dòng từ SQLite."
+      ],
+      [
+        "(2)",
+        "Các thẻ chức năng",
+        "Chỉ xem thông tin cấu trúc; không cho chạy câu lệnh SQL tùy ý hoặc nhập mật khẩu cơ sở dữ liệu."
+      ],
+      [
+        "(3)",
+        "Mở Tham số",
+        "Kiểm user_admin; đọc các giá trị đang áp dụng và mở biểu mẫu."
+      ],
+      [
+        "(4)",
+        "Lưu tham số",
+        "Yêu cầu xác nhận; kiểm nguyên dương, trần vé và sức chứa; ghi trong giao dịch cùng nhật ký."
+      ],
+      [
+        "(5)",
+        "Mở Nhật ký",
+        "Kiểm user_admin; tải 100 sự kiện gần nhất, không cho sửa."
+      ]
+    ],
+    "meaning": "Màn hình cho phép xem cấu trúc, khóa ngoại và số dòng của các bảng để kiểm tra phần hiện thực cơ sở dữ liệu trong Lab 03.",
+    "permission": "user_admin",
+    "routes": "/api/database; GET và POST /api/parameters; /api/audit",
+    "main_flow": "Xem cấu trúc và nhật ký; mở biểu mẫu tham số, kiểm tra trần và xác nhận lưu.",
+    "exceptions": "Không nhận câu lệnh SQL tự do. Tham số phải nguyên dương trong trần vật lý; thay đổi không sửa thời hạn hoặc giá đã chốt của đơn cũ.",
+    "states": [
+      [
+        "XEM",
+        "Đọc dữ liệu, lọc hoặc chọn nghiệp vụ; nút theo quyền."
+      ],
+      [
+        "THÊM MỚI hoặc ĐANG SỬA",
+        "Mở các vùng nhập của biểu mẫu; dữ liệu định danh và version giữ nội bộ."
+      ],
+      [
+        "ĐANG TẢI hoặc ĐANG GHI",
+        "Khóa control và nút đang thao tác để tránh gửi lặp."
+      ],
+      [
+        "CẦN KIỂM TRA",
+        "Hiện lỗi cạnh biểu mẫu; giữ dữ liệu chưa ghi và cho sửa."
+      ],
+      [
+        "ĐÃ GHI",
+        "Xóa cờ thay đổi; tải lại hoặc chuyển sang kết quả. Nếu tải lại lỗi thì thông báo đã ghi, không tự gửi lại."
+      ]
+    ],
+    "navigation_rule": "Rời biểu mẫu có thay đổi phải xác nhận bỏ; không đồng ý thì giữ màn hình và bản nháp. Đóng trang dùng cảnh báo của trình duyệt. Rời trang không tự hủy đơn."
+  }
+]

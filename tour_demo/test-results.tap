@@ -1,0 +1,352 @@
+TAP version 13
+# Subtest: TC01 Khởi tạo đủ 18 bảng và bật khóa ngoại
+ok 1 - TC01 Khởi tạo đủ 18 bảng và bật khóa ngoại
+  ---
+  duration_ms: 361.644752
+  type: 'test'
+  ...
+# Subtest: TC02 Đăng nhập đúng và từ chối mật khẩu sai
+ok 2 - TC02 Đăng nhập đúng và từ chối mật khẩu sai
+  ---
+  duration_ms: 253.362706
+  type: 'test'
+  ...
+# Subtest: TC03 Kế toán không có quyền sửa Tour
+ok 3 - TC03 Kế toán không có quyền sửa Tour
+  ---
+  duration_ms: 234.798922
+  type: 'test'
+  ...
+# Subtest: TC04 Đặt hai vé lưu đủ hành khách và chốt giá
+ok 4 - TC04 Đặt hai vé lưu đủ hành khách và chốt giá
+  ---
+  duration_ms: 176.258011
+  type: 'test'
+  ...
+# Subtest: TC05 Từ chối số vé ngoài 1 đến 10
+ok 5 - TC05 Từ chối số vé ngoài 1 đến 10
+  ---
+  duration_ms: 159.352383
+  type: 'test'
+  ...
+# Subtest: TC06 Từ chối email sai và thiếu hành khách
+ok 6 - TC06 Từ chối email sai và thiếu hành khách
+  ---
+  duration_ms: 169.702474
+  type: 'test'
+  ...
+# Subtest: TC07 Từ chối ngày sinh không tồn tại hoặc tương lai
+ok 7 - TC07 Từ chối ngày sinh không tồn tại hoặc tương lai
+  ---
+  duration_ms: 163.646967
+  type: 'test'
+  ...
+# Subtest: TC08 Hết chỗ không tạo thêm đơn
+ok 8 - TC08 Hết chỗ không tạo thêm đơn
+  ---
+  duration_ms: 178.36274
+  type: 'test'
+  ...
+# Subtest: TC09 Hết hạn đúng phút thứ 15 và giải phóng một lần
+ok 9 - TC09 Hết hạn đúng phút thứ 15 và giải phóng một lần
+  ---
+  duration_ms: 181.291259
+  type: 'test'
+  ...
+# Subtest: TC10 Thanh toán đúng tiền chuyển giữ thành bán
+ok 10 - TC10 Thanh toán đúng tiền chuyển giữ thành bán
+  ---
+  duration_ms: 171.339386
+  type: 'test'
+  ...
+# Subtest: TC11 Thông báo giao dịch lặp không ghi tiền hai lần
+ok 11 - TC11 Thông báo giao dịch lặp không ghi tiền hai lần
+  ---
+  duration_ms: 170.976186
+  type: 'test'
+  ...
+# Subtest: TC12 Chữ ký sai và ký tự không phải hex bị từ chối
+ok 12 - TC12 Chữ ký sai và ký tự không phải hex bị từ chối
+  ---
+  duration_ms: 167.569169
+  type: 'test'
+  ...
+# Subtest: TC13 Thiếu hoặc thừa tiền chỉ vào đối soát
+ok 13 - TC13 Thiếu hoặc thừa tiền chỉ vào đối soát
+  ---
+  duration_ms: 226.564167
+  type: 'test'
+  ...
+# Subtest: TC14 Thanh toán muộn không tái giữ chỗ
+ok 14 - TC14 Thanh toán muộn không tái giữ chỗ
+  ---
+  duration_ms: 187.226604
+  type: 'test'
+  ...
+# Subtest: TC15 Giao dịch không có mã đơn lưu đối soát
+ok 15 - TC15 Giao dịch không có mã đơn lưu đối soát
+  ---
+  duration_ms: 178.739411
+  type: 'test'
+  ...
+# Subtest: TC16 Hủy đơn chờ và gọi lặp không tăng chỗ
+ok 16 - TC16 Hủy đơn chờ và gọi lặp không tăng chỗ
+  ---
+  duration_ms: 168.442027
+  type: 'test'
+  ...
+# Subtest: TC17 Hủy đơn đã trả tiền tạo duy nhất một hồ sơ hoàn
+ok 17 - TC17 Hủy đơn đã trả tiền tạo duy nhất một hồ sơ hoàn
+  ---
+  duration_ms: 164.108545
+  type: 'test'
+  ...
+# Subtest: TC18 Hủy đúng 72 giờ được phép
+ok 18 - TC18 Hủy đúng 72 giờ được phép
+  ---
+  duration_ms: 182.69708
+  type: 'test'
+  ...
+# Subtest: TC19 Hủy dưới 72 giờ bị chặn
+ok 19 - TC19 Hủy dưới 72 giờ bị chặn
+  ---
+  duration_ms: 179.756737
+  type: 'test'
+  ...
+# Subtest: TC20 Hoàn đúng tiền chứng từ và báo cáo thu ròng
+ok 20 - TC20 Hoàn đúng tiền chứng từ và báo cáo thu ròng
+  ---
+  duration_ms: 315.295841
+  type: 'test'
+  ...
+# Subtest: TC21 Hoàn tiền bất thường không làm giảm thu đã xác minh
+ok 21 - TC21 Hoàn tiền bất thường không làm giảm thu đã xác minh
+  ---
+  duration_ms: 243.823412
+  type: 'test'
+  ...
+# Subtest: TC22 Danh sách đoàn chỉ gồm vé đã trả tiền
+ok 22 - TC22 Danh sách đoàn chỉ gồm vé đã trả tiền
+  ---
+  duration_ms: 193.668463
+  type: 'test'
+  ...
+# Subtest: TC23 Đổi giá đợt không đổi giá đơn đã tạo
+ok 23 - TC23 Đổi giá đợt không đổi giá đơn đã tạo
+  ---
+  duration_ms: 204.005587
+  type: 'test'
+  ...
+# Subtest: TC24 Không hạ sức chứa dưới chỗ hiệu lực
+ok 24 - TC24 Không hạ sức chứa dưới chỗ hiệu lực
+  ---
+  duration_ms: 216.753042
+  type: 'test'
+  ...
+# Subtest: TC25 Đóng bán chặn đơn mới và giữ đơn cũ
+ok 25 - TC25 Đóng bán chặn đơn mới và giữ đơn cũ
+  ---
+  duration_ms: 234.533035
+  type: 'test'
+  ...
+# Subtest: TC26 Cập nhật Tour có kiểm tra phiên bản
+ok 26 - TC26 Cập nhật Tour có kiểm tra phiên bản
+  ---
+  duration_ms: 247.132214
+  type: 'test'
+  ...
+# Subtest: TC27 Không xóa Tour đang mở bán
+ok 27 - TC27 Không xóa Tour đang mở bán
+  ---
+  duration_ms: 217.467962
+  type: 'test'
+  ...
+# Subtest: TC28 Liên kết xác minh chỉ dùng một lần
+ok 28 - TC28 Liên kết xác minh chỉ dùng một lần
+  ---
+  duration_ms: 185.270942
+  type: 'test'
+  ...
+# Subtest: TC29 Liên kết email hết hạn sau 10 phút
+ok 29 - TC29 Liên kết email hết hạn sau 10 phút
+  ---
+  duration_ms: 206.737445
+  type: 'test'
+  ...
+# Subtest: TC30 Khóa tài khoản thu hồi phiên đăng nhập
+ok 30 - TC30 Khóa tài khoản thu hồi phiên đăng nhập
+  ---
+  duration_ms: 253.469878
+  type: 'test'
+  ...
+# Subtest: TC31 Không khóa quản trị viên cuối cùng
+ok 31 - TC31 Không khóa quản trị viên cuối cùng
+  ---
+  duration_ms: 212.892473
+  type: 'test'
+  ...
+# Subtest: TC32 Khóa ngoại ngăn hành khách mồ côi
+ok 32 - TC32 Khóa ngoại ngăn hành khách mồ côi
+  ---
+  duration_ms: 192.510612
+  type: 'test'
+  ...
+# Subtest: TC33 Báo cáo chọn kỳ theo thời điểm thu
+ok 33 - TC33 Báo cáo chọn kỳ theo thời điểm thu
+  ---
+  duration_ms: 175.059762
+  type: 'test'
+  ...
+# Subtest: TC34 HTTP 20 yêu cầu đồng thời tranh 5 chỗ chỉ 5 đơn thành công
+ok 34 - TC34 HTTP 20 yêu cầu đồng thời tranh 5 chỗ chỉ 5 đơn thành công
+  ---
+  duration_ms: 273.320855
+  type: 'test'
+  ...
+# Subtest: TC35 HTTP chặn đọc đơn chưa xác minh và giới hạn yêu cầu email
+ok 35 - TC35 HTTP chặn đọc đơn chưa xác minh và giới hạn yêu cầu email
+  ---
+  duration_ms: 187.829386
+  type: 'test'
+  ...
+# Subtest: TC36 Các khóa chính dạng chuỗi không nhận NULL
+ok 36 - TC36 Các khóa chính dạng chuỗi không nhận NULL
+  ---
+  duration_ms: 160.662461
+  type: 'test'
+  ...
+# Subtest: TC37 Tour lưu đúng mức độ đã chọn và từ chối mã lạ
+ok 37 - TC37 Tour lưu đúng mức độ đã chọn và từ chối mã lạ
+  ---
+  duration_ms: 246.720759
+  type: 'test'
+  ...
+# Subtest: TC38 Tên trùng và mô tả trống không ghi một phần
+ok 38 - TC38 Tên trùng và mô tả trống không ghi một phần
+  ---
+  duration_ms: 249.352745
+  type: 'test'
+  ...
+# Subtest: TC39 Lọc theo mức độ giá và ngày khởi hành
+ok 39 - TC39 Lọc theo mức độ giá và ngày khởi hành
+  ---
+  duration_ms: 187.759385
+  type: 'test'
+  ...
+# Subtest: TC40 Tạo tài khoản nhiều nhóm và loại nhóm lặp
+ok 40 - TC40 Tạo tài khoản nhiều nhóm và loại nhóm lặp
+  ---
+  duration_ms: 237.798583
+  type: 'test'
+  ...
+# Subtest: TC41 Sửa nhóm giữ trạng thái khóa và không đổi tài khoản khác
+ok 41 - TC41 Sửa nhóm giữ trạng thái khóa và không đổi tài khoản khác
+  ---
+  duration_ms: 205.910712
+  type: 'test'
+  ...
+# Subtest: TC42 Sửa quyền thu hồi phiên và không bỏ nhóm cuối của quản trị
+ok 42 - TC42 Sửa quyền thu hồi phiên và không bỏ nhóm cuối của quản trị
+  ---
+  duration_ms: 241.652396
+  type: 'test'
+  ...
+# Subtest: TC43 Đăng xuất thu hồi phiên tại máy chủ
+ok 43 - TC43 Đăng xuất thu hồi phiên tại máy chủ
+  ---
+  duration_ms: 197.73438
+  type: 'test'
+  ...
+# Subtest: TC44 Tham số mới không thay hạn và mốc hủy của đơn cũ
+ok 44 - TC44 Tham số mới không thay hạn và mốc hủy của đơn cũ
+  ---
+  duration_ms: 232.155866
+  type: 'test'
+  ...
+# Subtest: TC45 Đối soát ghép khoản đủ tiền vào đúng đơn còn giữ
+ok 45 - TC45 Đối soát ghép khoản đủ tiền vào đúng đơn còn giữ
+  ---
+  duration_ms: 230.435991
+  type: 'test'
+  ...
+# Subtest: TC46 Đối soát không kích hoạt đơn hết hạn hoặc sai tiền
+ok 46 - TC46 Đối soát không kích hoạt đơn hết hạn hoặc sai tiền
+  ---
+  duration_ms: 239.999152
+  type: 'test'
+  ...
+# Subtest: TC47 Kết xuất kiểm trường theo quyền và ghi nhật ký
+ok 47 - TC47 Kết xuất kiểm trường theo quyền và ghi nhật ký
+  ---
+  duration_ms: 262.068645
+  type: 'test'
+  ...
+# Subtest: TC48 CSV chống ô công thức và XLSX là gói ZIP
+ok 48 - TC48 CSV chống ô công thức và XLSX là gói ZIP
+  ---
+  duration_ms: 3.572374
+  type: 'test'
+  ...
+# Subtest: TC49 HTTP từ chối sửa nhóm bằng quyền kế toán và xuất có quyền
+ok 49 - TC49 HTTP từ chối sửa nhóm bằng quyền kế toán và xuất có quyền
+  ---
+  duration_ms: 222.890133
+  type: 'test'
+  ...
+# Subtest: TC50 Dịch vụ tải màn hình kiểm quyền và báo bản ghi mất
+ok 50 - TC50 Dịch vụ tải màn hình kiểm quyền và báo bản ghi mất
+  ---
+  duration_ms: 243.613377
+  type: 'test'
+  ...
+# Subtest: TC51 Lỗi ghi nhật ký hoàn tác cập nhật tour
+ok 51 - TC51 Lỗi ghi nhật ký hoàn tác cập nhật tour
+  ---
+  duration_ms: 207.611238
+  type: 'test'
+  ...
+# Subtest: TC52 Đối soát từ chối giao dịch đã có hồ sơ hoàn
+ok 52 - TC52 Đối soát từ chối giao dịch đã có hồ sơ hoàn
+  ---
+  duration_ms: 257.229055
+  type: 'test'
+  ...
+# Subtest: TC53 Lọc đơn theo mã email đợt và trạng thái
+ok 53 - TC53 Lọc đơn theo mã email đợt và trạng thái
+  ---
+  duration_ms: 171.231063
+  type: 'test'
+  ...
+# Subtest: TC54 Báo cáo lọc theo tour hoặc đợt
+ok 54 - TC54 Báo cáo lọc theo tour hoặc đợt
+  ---
+  duration_ms: 168.1597
+  type: 'test'
+  ...
+# Subtest: TC55 Bộ lọc ngày tạo theo giờ Việt Nam và từ chối ngày sai
+ok 55 - TC55 Bộ lọc ngày tạo theo giờ Việt Nam và từ chối ngày sai
+  ---
+  duration_ms: 182.873586
+  type: 'test'
+  ...
+# Subtest: TC56 Chính sách hủy mới không đổi mốc đã chốt của đơn cũ
+ok 56 - TC56 Chính sách hủy mới không đổi mốc đã chốt của đơn cũ
+  ---
+  duration_ms: 211.474266
+  type: 'test'
+  ...
+# Subtest: TC57 Giấy tờ tùy chọn lưu đúng và từ chối quá 50 ký tự
+ok 57 - TC57 Giấy tờ tùy chọn lưu đúng và từ chối quá 50 ký tự
+  ---
+  duration_ms: 170.517429
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11930.290165

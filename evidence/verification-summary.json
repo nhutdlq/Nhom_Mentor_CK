@@ -1,0 +1,128 @@
+{
+  "release": "1.2.0",
+  "date": "2026-12-14",
+  "business_tests": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "evidence": "tour_demo/test-results.tap"
+  },
+  "html_render_checks": {
+    "total": 14,
+    "passed": 14,
+    "browser_execution": false,
+    "state_regressions": [
+      "MH01 phân trang và chuyển trang",
+      "MH11 khôi phục kỳ và tour sau tải lại",
+      "MH05 kiểm định kỳ và ngừng khi rời chi tiết"
+    ],
+    "evidence": "evidence/render-results.json"
+  },
+  "restore_check": {
+    "status": "pass",
+    "evidence": "evidence/restore-results.json"
+  },
+  "demo_check": {
+    "status": "pass",
+    "evidence": "evidence/demo-results.json"
+  },
+  "browser_acceptance": "pass: user-run Playwright/Chromium on macOS, 14/14 screens, no page errors; see evidence/browser-results.json. Manual captures are provided separately in screenshots_manual/.",
+  "external_integrations": "MySQL, PayOS, SMTP, HTTPS not integrated",
+  "source_sha256": {
+    "build_evidence.mjs": "23209ad6ec27b8efe28e52b67bd7815a33dad20c0ad0935021ee22d59a8aec33",
+    "evidence/demo-results.json": "861f85247a8d8b6c130c72640b9dd95e62fbcbc1532f8eed02a156eb2cbae5a6",
+    "evidence/load-results.json": "f00c9066a1983223387770feabf373bc01fe26003fe2783964f077a35fa13190",
+    "evidence/metadata.json": "2539ad3c625a472f111de9b2f11f18289e8836035006a2d4c3bdc7c1eb640695",
+    "evidence/render-results.json": "82d491e16907f969f1faa912afc128faa21f3ccd3d386990667cfdd930586ef2",
+    "evidence/restore-results.json": "95e57311837ebb11967906c0ef4c4d45f736dafdfabeec1883180bd7d02544c9",
+    "pdm_manifest.json": "0ac6cfd05a1b18a01c6d63a279fa75425b8b31567669ffdc188a7cdff8fa0c0c",
+    "specs/screen-contracts.json": "0583045ea80b90ed29d3a0d02004199e0251bde4eeffd033bef489c371822bb2",
+    "tour_demo/browser-tests.mjs": "d0ca0e7d7b09d11bbc286f875c215e585939eeb4a22d6b10499e212c02ec8b26",
+    "tour_demo/core.mjs": "5dc4bf31a2dd343c6f2ec97d8686ce51ef45256dcb2095b6ae4faaf86e1ca065",
+    "tour_demo/demo-check.mjs": "95fc759999a60cff28a3f6d93324710436bc13f18a708a8cfdc7a02893980d46",
+    "tour_demo/exports.mjs": "39e2835c3ca2a1aa0d42bd76620181859fd28296622d43973f099c9a7ee9749f",
+    "tour_demo/load-check.mjs": "399844faccebc92d4bbef8761817079bda74d1eba8b8d00f39b300261f859fdd",
+    "tour_demo/maintenance-check.mjs": "0f8c8dc9cb4dba7720230a49e9c01737a91ce9f3d6e6ca7705b092df3d384fa5",
+    "tour_demo/package.json": "0cf0f498af0c0192164fe54a73e11e97dadbdd36c5dfe9cd2ca03834d91ee7f8",
+    "tour_demo/public/app.js": "7cf3a6173e8c2fbd5181a9467a9d7b1d5a216975e9f897b3b6ffecc6f9448fa6",
+    "tour_demo/public/index.html": "35a2a3bc09ce28d61a87a2b50266d8949f1586f2f1475c17e65a6648cb999665",
+    "tour_demo/public/style.css": "573243787633cf7820d0fce9328551d57b22e376e43eb7a0fe67c49ef0b7a1ea",
+    "tour_demo/render-tests.mjs": "6cb93fb4244b341c6dd09311e21be80a0d4f25dc6a4e497c13b7e9b5abe03980",
+    "tour_demo/schema.sql": "08e01dee5e150773c6d38b28184c23a9802c39e1a8e494a5285f67144eabedd9",
+    "tour_demo/server.mjs": "1935958c0cc75437427a361b0b1b261dd49c954035c3033888c707bfc782064c",
+    "tour_demo/storage.mjs": "af9017af1d4b2b7d8acf1bfbb661c889fdcafd9bd7a2f73e9ff425d6ea58a8b8",
+    "tour_demo/tests.mjs": "4f70582afd7495e4b858046cc29668d23242f2fc63eb1b5ba09883884c00ab9b",
+    "evidence/browser-results.json": "250f748a31230bb853390c849c0b4ff4e9f1a906a419c3cbb386f00faf84b9b9",
+    "tour_demo/package-lock.json": "824b697a84d8f60166b53b84835a9c29824e930e3bd42e839dc087f43f46d0ee",
+    "evidence/load-run.log": "e16bfad6ed0c4514fe1badb806601c22249df0415d35863a9c983e6c152c02a6"
+  },
+  "browser_check": {
+    "status": "pass",
+    "date": "2026-12-14T01:40:06.629Z",
+    "environment": "macOS (user-run Playwright/Chromium; recorded locally)",
+    "evidence": "evidence/browser-results.json",
+    "screens": [
+      "MH01",
+      "MH02",
+      "MH03",
+      "MH04",
+      "MH05",
+      "MH06",
+      "MH07",
+      "MH08",
+      "MH09",
+      "MH10",
+      "MH11",
+      "MH12",
+      "MH13",
+      "MH14"
+    ],
+    "desktop": "1366x900",
+    "mobile": "390x844",
+    "page_errors": [],
+    "automated_screenshots_in_uploaded_archive": 0,
+    "manual_screenshot_evidence_directory": "screenshots_manual/",
+    "scope": "Browser checks in browser-tests.mjs, not general cross-browser/OS acceptance.",
+    "source_sha256_at_recorded_run": "104659564e7391207c9f107b602d135634d0299a2d4a476f2c86ca7699981f29",
+    "post_run_change": "Only screenshot destination conversion (fileURLToPath); assertions and application code unchanged. Path conversion tested independently; Chromium not rerun after this change."
+  },
+  "manual_screenshot_sha256": {
+    "screenshots_manual/Hinh_5.3a_MH03.png": "ecb3f85f1826197b509cf28e627779e0400c69e9dd8f24e2df2df6083ba86e12",
+    "screenshots_manual/Hinh_5.3b_MH05.png": "10e6f900fa4806c64fff22c6ee54e20afc449f1fe5d1bece17b6b8c570281b33",
+    "screenshots_manual/Hinh_5.3c_MH07.png": "1b267ca177d9dbf09b80c3a78669b1065aebfcb49cf39b9878991bcaf767b4de",
+    "screenshots_manual/Hinh_5.3d_MH10.png": "ab98fec2bef6b951ff77d9d5f60e7988f5f2f144d4e15ce80451fd7c602bc5f2",
+    "screenshots_manual/Hinh_5.3e_MH11.png": "bdf58c83b6e45ef44fa99c739573deece5d4a73b57321107cb725dcdf2ace42d",
+    "screenshots_manual/Hinh_5.3f_MH13.png": "4bce95173f8a4af92da6b7d433ee96d3e8c8332784ca1072696b6ab6c8e03f7f",
+    "screenshots_manual/Hinh_6.2_Browser_Test.png": "744fe8583f4635ce8911279e43c19cd94eecee98a56401985f4d698e48815137"
+  },
+  "load_check": {
+    "date": "2026-12-14T02:42:50.863Z",
+    "duration_seconds": 600,
+    "sessions": 50,
+    "tours": 1000,
+    "bookings": 10000,
+    "passengers": 30000,
+    "requests": 29056,
+    "errors": 0,
+    "p95_ms": 62,
+    "max_ms": 624,
+    "scope": "HTTP cục bộ, SQLite trong bộ nhớ; xen kẽ tìm tour và báo cáo; không gồm tải trang trình duyệt",
+    "status": "completed",
+    "release": "1.2.0",
+    "environment": "Linux x86_64, Node.js 24.24.0; môi trường báo 9 CPU logic, RAM 9,7 GiB",
+    "evidence": "evidence/load-results.json",
+    "run_log": "evidence/load-run.log",
+    "target_p95_ms": 2000,
+    "target_met": true,
+    "not_tested": "Máy chủ triển khai 2 vCPU/4 GB, tải trình duyệt, thanh toán thực"
+  },
+  "browser_path_check": {
+    "status": "pass",
+    "checks": [
+      "Lưu tệp vào thư mục có dấu tiếng Việt và dấu cách trên Linux",
+      "Chuyển đường dẫn URL Windows có dấu cách thành đường dẫn hệ thống (Node.js 24.24.0)",
+      "node --check browser-tests.mjs"
+    ],
+    "scope": "path conversion only; not a real browser run after the patch"
+  }
+}

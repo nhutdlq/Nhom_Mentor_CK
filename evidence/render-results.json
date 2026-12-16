@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-14T00:31:11.369Z",
+  "kind": "HTML contract checks with real HTTP backend; no browser execution",
+  "screens": [
+    {
+      "screen": "MH01",
+      "status": "pass",
+      "checks": [
+        "difficulty_id",
+        "min_price",
+        "date_from",
+        "Trang 1/1"
+      ]
+    },
+    {
+      "screen": "MH02",
+      "status": "pass",
+      "checks": [
+        "passengers",
+        "contact_name",
+        "tickets",
+        "doc0"
+      ]
+    },
+    {
+      "screen": "MH03",
+      "status": "pass",
+      "checks": [
+        "BFFC9C2C12A",
+        "access"
+      ]
+    },
+    {
+      "screen": "MH04",
+      "status": "pass",
+      "checks": [
+        "access",
+        "email"
+      ]
+    },
+    {
+      "screen": "MH05",
+      "status": "pass",
+      "checks": [
+        "BFFC9C2C12A",
+        "cancel"
+      ]
+    },
+    {
+      "screen": "MH06",
+      "status": "pass",
+      "checks": [
+        "login",
+        "password"
+      ]
+    },
+    {
+      "screen": "MH07",
+      "status": "pass",
+      "checks": [
+        "difficulty_id",
+        "description",
+        "itinerary"
+      ]
+    },
+    {
+      "screen": "MH08",
+      "status": "pass",
+      "checks": [
+        "tour_id",
+        "capacity",
+        "starts_at"
+      ]
+    },
+    {
+      "screen": "MH09",
+      "status": "pass",
+      "checks": [
+        "BFFC9C2C12A",
+        "order"
+      ]
+    },
+    {
+      "screen": "MH10",
+      "status": "pass",
+      "checks": [
+        "Hồ sơ hoàn tiền",
+        "Lịch sử đối soát"
+      ]
+    },
+    {
+      "screen": "MH11",
+      "status": "pass",
+      "checks": [
+        "report",
+        "report-export",
+        "xlsx"
+      ]
+    },
+    {
+      "screen": "MH12",
+      "status": "pass",
+      "checks": [
+        "export_field",
+        "manifest-export",
+        "document_no"
+      ]
+    },
+    {
+      "screen": "MH13",
+      "status": "pass",
+      "checks": [
+        "type=\"checkbox\"",
+        "roles",
+        "Lưu nhóm quyền"
+      ]
+    },
+    {
+      "screen": "MH14",
+      "status": "pass",
+      "checks": [
+        "parameters",
+        "audit"
+      ]
+    }
+  ],
+  "total": 14,
+  "passed": 14,
+  "state_checks": [
+    "MH01 phân trang và chuyển trang",
+    "MH11 khôi phục kỳ và tour sau tải lại",
+    "MH05 kiểm định kỳ và ngừng khi rời chi tiết"
+  ]
+}
