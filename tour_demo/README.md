@@ -1,4 +1,4 @@
-# Mentor Tour 1.2.0
+# Mentor Tour 1.2.1
 
 Hướng dẫn chạy, kiểm thử, tài khoản, dữ liệu, sao lưu và phạm vi được cập nhật tại `../README.md`.
 

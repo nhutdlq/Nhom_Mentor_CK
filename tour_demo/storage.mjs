@@ -1,7 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 
-// Owns the connection, parameter binding and transaction boundary.
 export class SQLiteStore {
  constructor(path) {
   this.db=new DatabaseSync(path);

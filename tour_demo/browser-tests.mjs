@@ -1,4 +1,3 @@
-// Optional real-browser checks. Install the dev dependency and Chromium first.
 import {chromium} from 'playwright';import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';import {TourSystem} from './core.mjs';import {createServer} from './server.mjs';

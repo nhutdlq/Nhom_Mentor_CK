@@ -1,5 +1,3 @@
-// Exercises the real screen render functions against a real HTTP/SQLite server.
-// This is an HTML contract check, not a browser or pixel-layout test.
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -34,13 +32,11 @@ try{
  await check('MH12',()=>s.admin('manifest'),['export_field','manifest-export','document_no']);
  await check('MH13',()=>s.userEdit(3),['type="checkbox"','roles','Lưu nhóm quyền']);
  await check('MH14',()=>s.admin('database'),['parameters','audit']);
- // Additional state regressions; keep original 14 preview files intact.
  const stateChecks=[];
  const adm=app.require(app.login('admin','Mentor@2026').token);
  for(let i=0;i<7;i++)app.saveTour({name:'Phân trang tour '+i,description:'Dữ liệu mẫu',itinerary:'Lịch trình',days:2,origin:'TPHCM',reference_price:1000000,difficulty_id:1},adm);
  await s.home();assert.ok(main.innerHTML.includes('Trang 1/2'));assert.ok(main.innerHTML.includes('catalog-page'));
  vm.runInContext('catalogPage=2',sandbox);await s.home();assert.ok(main.innerHTML.includes('Trang 2/2'));stateChecks.push('MH01 phân trang và chuyển trang');
- // Recreate the script context to verify persisted report filters actually rehydrate.
  sessionStorage.setItem('auth',JSON.stringify(app.login('admin','Mentor@2026')));
  sessionStorage.setItem('report_period',JSON.stringify({from:'2026-10-08T17:00:00.000Z',to:'2026-10-10T17:00:00.000Z',tour_id:'1'}));
  const sandbox2={...sandbox};vm.createContext(sandbox2);
@@ -49,7 +45,6 @@ try{
  assert.match(main.innerHTML,/name="from"[^>]*value="2026-10-09"/);assert.match(main.innerHTML,/name="to"[^>]*value="2026-10-10"/);assert.match(main.innerHTML,/name="tour_id"[^>]*value="1"/);
  stateChecks.push('MH11 khôi phục kỳ và tour sau tải lại');
  sessionStorage.removeItem('report_period');sessionStorage.removeItem('auth');
- // Drive timer deterministically without a browser.
  let nextTick;const oldTimeout=sandbox.setTimeout,oldClear=sandbox.clearTimeout;
  sandbox.setTimeout=(fn,ms)=>{if(ms===3000)nextTick=fn;return 1;};sandbox.clearTimeout=()=>{};
  sandbox.location.hash='#order/'+b.id;

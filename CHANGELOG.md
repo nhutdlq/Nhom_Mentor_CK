@@ -1,3 +1,9 @@
+# Phiên bản 1.2.1 ngày 17/12/2026
+
+- Vá lỗi không chuyển được mã đợt trên trình duyệt tại màn hình Danh sách đoàn (MH12): đổi `name="id"` thành `name="departure_id"` trong biểu mẫu `#manifest` (`tour_demo/public/app.js`).
+- Bổ sung bộ dữ liệu minh họa trực quan trong `tour_demo/data/tour.sqlite`: 6 tour du lịch trải nghiệm (3 mức độ Dễ/Trung bình/Khó), mỗi tour có sẵn 4–5 hành khách đã thanh toán cùng các đơn chờ thanh toán, hết hạn, đã hủy/chờ hoàn, đã hoàn và giao dịch chờ đối soát.
+- Xóa các dòng ghi chú không cần thiết trong mã nguồn `tour_demo/`; giữ nguyên giao diện 1.2.0, schema 18 bảng và toàn bộ bộ kiểm thử tự động.
+
 # 14/12/2026 – Rà soát cuối (vẫn là 1.2.0)
 
 - Sửa đường dẫn lưu ảnh Playwright bằng fileURLToPath(); giữ nguyên các bước kiểm thử và mã chạy ứng dụng.

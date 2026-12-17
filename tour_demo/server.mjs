@@ -56,7 +56,6 @@ export function createServer(app=new TourSystem(path.join(root,'data','tour.sqli
     res.writeHead(200,{'Content-Type':format==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv; charset=utf-8','Content-Disposition':`attachment; filename="${filename}.${format}"`,'Cache-Control':'no-store'});return res.end(content);
    }
    if(route==='/api/webhook'&&req.method==='POST')return json(res,app.webhook(data.payload,data.signature));
-   // These endpoints are deliberately limited to the local learning demo.
    if(route==='/api/demo/mailbox')return json(res,app.all('SELECT * FROM email_outbox WHERE recipient=? ORDER BY id DESC',url.searchParams.get('email')??''));
    if(route==='/api/demo/pay'&&req.method==='POST'){require('finance');const b=app.booking(data.id);const payload={order_code:b.code,amount:data.amount??b.total,transaction_id:data.transaction_id??'MOCK-'+Date.now()};return json(res,app.webhook(payload,app.sign(payload)));}
    if(route==='/api/database'){require('user_admin');return json(res,app.all("SELECT name,sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").map(t=>({...t,rows:app.one(`SELECT count(*) n FROM ${t.name}`).n,columns:app.all(`PRAGMA table_info(${t.name})`),keys:app.all(`PRAGMA foreign_key_list(${t.name})`)})));}
